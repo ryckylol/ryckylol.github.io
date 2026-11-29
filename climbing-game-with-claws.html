@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Climbing Game with Claws | Ricky DePolo</title>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 110px; }
+
+    body {
+      margin: 0;
+      background: #111;
+      color: #f7f7f5;
+      font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #f2a9d0;
+      outline-offset: 4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 18px 3%;
+      background: #101010;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    nav a, .identity { text-decoration: none; }
+    nav a:hover, summary:hover { text-decoration: underline; }
+    details { position: relative; }
+
+    summary {
+      display: block;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: max-content;
+      padding: 12px 14px;
+      background: #151515;
+      border: 1px solid #454545;
+    }
+
+    .identity {
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .name {
+      display: block;
+      border-bottom: 2px solid;
+      font-size: clamp(28px, 3vw, 46px);
+      line-height: 1.15;
+    }
+
+    .identity span {
+      font-size: .8rem;
+      letter-spacing: .06em;
+    }
+
+    main {
+      width: min(1050px, 92%);
+      margin: auto;
+      padding-bottom: 64px;
+    }
+
+    h1, h2 {
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      margin: 46px 0 18px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      margin: 0 0 20px;
+    }
+
+    section { padding-top: 48px; }
+
+    p {
+      max-width: 66ch;
+      margin: 16px auto 0;
+    }
+
+    .lead, .software {
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .player {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 6px;
+      background: #080808;
+    }
+
+    footer { margin-top: 40px; }
+
+    .to-top {
+      display: table;
+      margin: 0 auto 36px;
+      padding: 8px 18px;
+      border: 1px solid #777;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .project-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 12px;
+      }
+
+      html { scroll-padding-top: 145px; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <details id="portfolio-menu">
+        <summary>Portfolio</summary>
+        <div class="submenu">
+          <a href="index.html#projects">Project Breakdowns</a>
+        </div>
+      </details>
+
+      <a href="about-contact.html">About/Contact</a>
+    </nav>
+
+    <a class="identity" href="index.html">
+      <strong class="name">Ricky DePolo</strong>
+      <span>Game Design Portfolio</span>
+    </a>
+  </header>
+
+  <main>
+    <h1>Climbing Game with Claws</h1>
+<h1>Climbing Game with Claws</h1>
+
+<p class="lead">
+  The assignment was to prototype an experience that could only be done in VR.
+  It could be a game, a training exercise, or a simulation, and we could work
+  solo or in a group. I chose to work solo and build a climbing game around the use of claws (initial idea was a wolverine fan game but scope was too large)
+</p>
+
+<section>
+  <h2>Software Used</h2>
+  <p class="software">Unity 6.3 and Maya</p>
+</section>
+
+<section>
+  <h2>Gameplay Video</h2>
+
+  <iframe
+    class="player"
+    src="https://www.youtube.com/embed/u9UFaIvKeKI"
+    title="Climbing Game with Claws gameplay walkthrough"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen>
+  </iframe>
+</section>
+
+<section>
+  <h2>What the Claws Change</h2>
+
+  <p>
+    When I climb with bare hands in a game, I look for a ledge or something
+    shaped like a handhold. With claws, I can pick a point on a compatible
+    surface and make my own hold. The clearest example is the ceiling crossing
+    near the end of the video. I can turn my wrist upward, catch the flat
+    underside of the overhang, and pull myself along it. The angle of my hand
+    and the spot I reach for determine where I go next.
+  </p>
+</section>
+
+<section>
+  <h2>Claw Implementation</h2>
+
+  <p>
+    I modeled the hand and glove, the single middle claw, the full set of three
+    claws, and the spike hazard in Maya. In Unity, I showed or hid the claw
+    models when the player extended or retracted them. This let me test the
+    climbing interaction without making an extension animation. The single
+    middle claw was purely cosmetic as I couldn't find a good enough use case for it.
+  </p>
+
+  <p>
+    Contact was enough to attach an extended claw to a compatible surface.
+    Once it caught, pulling the controller downward raised the player. Reaching
+    with the other hand let the player choose the next anchor and continue
+    the climb.
+  </p>
+</section>
+
+<section>
+  <h2>Progression &amp; Hazards</h2>
+
+  <p>
+    I used simple materials to distinguish the different surface hardnesses.
+    Partway through the level, the player collects a stronger claw. A wall they
+    couldn’t grip with the starting claws can now become a route forward. The
+    player also encounters breakable planks that block the path and spikes
+    that send them back to the beginning of the level.
+  </p>
+</section>
+
+<section>
+  <h2>Struggles / Learning Experiences</h2>
+
+  <p>
+    The hardest part was deciding where along the claw contact should register.
+    When I had to push too deep into the wall, climbing felt cramped. My face
+    was so close to the surface that I had trouble seeing where to reach next.
+    When the claw caught too far from the wall, it felt weightless. 
+    I settled on a contact point roughly three-fifths of the way along the claw.
+  </p>
+
+  </p>
+</section>
+
+<section>
+  <h2>Future Possibilities</h2>
+
+  <p>
+    Right now the claws feel decent to use but requiring a stabbing motion could create a better user experience. 
+    I’d add checkpoints so a fall into the spikes lets the player retry the
+    stretch they were learning. I’d also like to build combat encounters with
+    enemy AI. 
+  </p>
+</section>
+    <footer>
+      <a class="to-top" href="#top">Back to top</a>
+
+      <div class="project-links">
+        <a href="noxian-manor.html">← Noxian Manor</a>
+        <a href="mysterious-laboratory.html">Mysterious Laboratory →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const menu = document.querySelector("#portfolio-menu");
+
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) || event.target.closest("a")) {
+        menu.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>
