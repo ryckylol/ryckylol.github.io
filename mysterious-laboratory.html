@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mysterious Laboratory | Ricky DePolo</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 110px; }
+    body { margin: 0; background: #111; color: #f7f7f5; font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #f2a9d0; outline-offset: 4px; }
+    header {
+      position: sticky; top: 0; z-index: 2; background: #101010;
+      padding: 18px 3%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    }
+    nav { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: .9rem; text-transform: uppercase; }
+    nav a, .identity, .card { text-decoration: none; }
+    nav a:hover, summary:hover { text-decoration: underline; }
+    details { position: relative; }
+    summary { cursor: pointer; }
+    nav summary { display: block; list-style: none; }
+    nav summary::-webkit-details-marker { display: none; }
+    .submenu {
+      position: absolute; top: 100%; left: 0; width: max-content;
+      padding: 12px 14px; background: #151515; border: 1px solid #454545;
+    }
+    .identity { text-align: center; text-transform: uppercase; }
+    .name { margin: 0; border-bottom: 2px solid; font-size: clamp(28px, 3vw, 46px); line-height: 1.15; }
+    .identity span { font-size: .8rem; letter-spacing: .06em; }
+    .name { display: block; }
+    main { width: min(1050px, 92%); margin: auto; padding-bottom: 64px; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { text-align: center; font-size: clamp(36px, 6vw, 72px); margin: 46px 0 18px; }
+    h2 { text-align: center; margin: 0 0 24px; font-size: clamp(26px, 4vw, 40px); }
+    section { padding-top: 52px; }
+    .lead, .copy { max-width: 66ch; margin: 16px auto; }
+    .lead { text-align: center; font-size: 1.2rem; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .video-link { text-align: center; }
+    .video-link a { text-underline-offset: 4px; }
+    .hero { margin: 24px auto 0; }
+    .shots, .beats { display: grid; gap: 18px; }
+    .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shots img { height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .shots a:hover { outline: 2px solid #f2a9d0; }
+    .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+    figure { margin: 0; }
+    .beats img { aspect-ratio: 16 / 9; object-fit: cover; }
+    figcaption { margin-top: 10px; color: #ccc; }
+    figcaption strong { color: #fff; display: block; }
+    .map { max-width: 760px; margin: 22px auto; }
+    .page-end { margin-top: 32px; }
+    .to-top { display: table; margin: 0 auto 36px; padding: 8px 18px; border: 1px solid #777; border-radius: 4px; text-decoration: none; }
+    .next { display: inline-block; text-underline-offset: 4px; }
+    #viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 12px; border: 0; background: #0b0b0b; color: white; }
+    #viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+    #viewer img { height: 100%; object-fit: contain; }
+    .viewer-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding-bottom: 6px; }
+    .viewer-controls button { padding: 8px 12px; background: #242424; border: 1px solid #666; border-radius: 4px; color: white; cursor: pointer; font: inherit; }
+    body:has(#viewer[open]) { overflow: hidden; }
+    @media (max-width: 850px) {
+      header { display: flex; flex-direction: column-reverse; gap: 12px; }
+      html { scroll-padding-top: 145px; }
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 550px) { .beats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <details id="portfolio-menu">
+        <summary>Portfolio</summary>
+        <div class="submenu"><a href="index.html#projects">Project Breakdowns</a></div>
+      </details>
+      <a href="about-contact.html">About/Contact</a>
+    </nav>
+    <a class="identity" href="index.html"><strong class="name">Ricky DePolo</strong><span>Game Design Portfolio</span></a>
+  </header>
+  <main>
+    <h1>Mysterious Laboratory</h1>
+    <p class="lead">[The player must escape the lab by utilizing limited keys to unlock doors. The main goal of this project was creating an interesting puzzle that has multiple required steps towards the solution.]</p>
+    <img src="images/mysteriousLab/mysteriousLab_cover.png" alt="" class="hero">
+
+    <section id="gameplay">
+      <h2>Gameplay Video</h2>
+      <p class="video-link">
+        <a href="https://youtu.be/Z55g6G_GBkE"></a>
+      </p>
+    </section>
+
+    <section id="whiteboxing">
+      <h2>Whiteboxing</h2>
+      <p class="copy"></p>
+      <div class="shots">
+        <a href="images/mysteriousLab/mysteriousLab_observatory.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_observatory.png" alt="A curved observation window overlooks a cluster of domes." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_maniHub.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_maniHub.png" alt="A bridge spans the circular hub above two lower doorways." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_cover.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_cover.png" alt="Stairs descend beside the inactive lift in the first puzzle room." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_puzzle1.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_puzzle1.png" alt="The lower puzzle room seen from beneath the upper floor." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_Office.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_Office.png" alt="A cyan glow draws attention to the office counter." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_mainHubLower.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_mainHubLower.png" alt="Two doors face the player on the lower hub floor." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_finalAreaApproach.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_finalAreaApproach.png" alt="A doorway frames the approach to the final lift." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_experimentRoom.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_experimentRoom.png" alt="A broken tube lies beside intact pods in the experiment room." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_specimenRoom.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_specimenRoom.png" alt="A staircase rises past illuminated specimen columns." loading="lazy"></a>
+        <a href="images/mysteriousLab/mysteriousLab_ending.png" target="_blank" rel="noopener"><img src="images/mysteriousLab/mysteriousLab_ending.png" alt="The final door stands on the raised ledge." loading="lazy"></a>
+      </div>
+    </section>
+
+    <section id="layout">
+      <h2>Layout &amp; Concept</h2>
+      <p class="copy">[For this project, I chose, and was limited to a 70x70x15 cylindrical area, which make keeping the blockout clean more challenging.]</p>
+      <figure class="map"><img src="images/mysteriousLab/mysteriousLab_overheadLayout.png" alt="" loading="lazy"></figure>
+    </section>
+
+    <section id="flow">
+      <h2>Conveyance &amp; Flow</h2>
+      <div class="beats">
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_observatory.png" alt="" loading="lazy">
+          <figcaption>[The player can observe the area outside the lab; this develops the idea that the facility that they are in is larger than it initially appears.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_maniHub.png" alt="" loading="lazy">
+          <figcaption>[The player arrives at the central hub and sees multiple locked doors, and a neo-futuristic environment.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_cover.png" alt="" loading="lazy">
+          <figcaption>[The player enters the room and immediately sees the key that they need to reach. They must utilize clues in the environment.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_mainHubLower.png" alt="" loading="lazy">
+          <figcaption>[The player is provided with a choice of doors to enter.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_experimentRoom.png" alt="" loading="lazy">
+          <figcaption>[Along the critical path, the player finds the next necessary key.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_finalAreaApproach.png" alt="" loading="lazy">
+          <figcaption>[In the final area, the player realizes that they need the previously used keys.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_finalSection.png" alt="" loading="lazy">
+          <figcaption>[Through retrieving the previous keys in the correct order, the player traverses back through the lab and completes the final section.]</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mysteriousLab/mysteriousLab_ending.png" alt="" loading="lazy">
+          <figcaption>[This time the player grabs the key from the elevator they rode, and inserts it into the final door.]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="learning">
+      <h2>Struggles / Learning Experiences</h2>
+      <p class="copy">[Overall the largest challenges of this project were working with a circular environment and creating interesting puzzles with the constraints of the assignment. I often try to avoid unnecessary backtracking due to it typically not adding anything beneficial to the player experience, but with this puzzle it is pretty hard to have no backtracking without the player being able to take unintended routes (could also be a byproduct of my design choices).]</p>
+    </section>
+    <footer class="page-end">
+      <a class="to-top" href="#top">Back to top</a>
+      <a class="next" href="climbing-game-with-claws.html">← Climbing Game with Claws</a>
+    </footer>
+  </main>
+  <dialog id="viewer" aria-label="Whiteboxing image gallery">
+    <img id="large-shot" alt="">
+    <div class="viewer-controls">
+      <button id="previous" type="button">Previous</button>
+      <span id="position" aria-live="polite"></span>
+      <button id="next" type="button">Next</button>
+      <button id="fullscreen" type="button" hidden>Fullscreen</button>
+      <button id="close-viewer" type="button" autofocus>Close</button>
+    </div>
+  </dialog>
+  <script>
+    const viewer = document.querySelector("#viewer");
+    const shots = [...document.querySelectorAll(".shots a")];
+    const largeShot = document.querySelector("#large-shot");
+    const fullscreen = document.querySelector("#fullscreen");
+    let current = 0;
+    let enteredFullscreen = false;
+
+    function showShot(index) {
+      current = (index + shots.length) % shots.length;
+      const thumb = shots[current].querySelector("img");
+      largeShot.src = thumb.currentSrc || thumb.src;
+      largeShot.alt = thumb.alt;
+      document.querySelector("#position").textContent = (current + 1) + " / " + shots.length;
+    }
+
+    shots.forEach((link, index) => {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+        event.preventDefault();
+        showShot(index);
+        viewer.showModal();
+      });
+    });
+    document.querySelector("#previous").onclick = () => showShot(current - 1);
+    document.querySelector("#next").onclick = () => showShot(current + 1);
+    document.querySelector("#close-viewer").onclick = () => viewer.close();
+    viewer.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showShot(current + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else {
+          await document.documentElement.requestFullscreen();
+          enteredFullscreen = true;
+        }
+      } catch {
+        fullscreen.hidden = true;
+      }
+    };
+    document.addEventListener("fullscreenchange", () => {
+      fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+      if (!document.fullscreenElement) enteredFullscreen = false;
+    });
+    viewer.addEventListener("close", () => {
+      if (enteredFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    });
+
+    const menu = document.querySelector("#portfolio-menu");
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) || event.target.closest("a")) {
+        menu.open = false;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>
