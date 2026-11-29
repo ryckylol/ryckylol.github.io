@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fishsmack | Ricky DePolo</title>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #111;
+      color: #f7f7f5;
+      font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #f2a9d0;
+      outline-offset: 4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 18px 3%;
+      background: #101010;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    nav a, .identity { text-decoration: none; }
+    nav a:hover, summary:hover { text-decoration: underline; }
+    details { position: relative; }
+
+    summary {
+      display: block;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: max-content;
+      padding: 12px 14px;
+      background: #151515;
+      border: 1px solid #454545;
+    }
+
+    .identity {
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .name {
+      display: block;
+      border-bottom: 2px solid;
+      font-size: clamp(28px, 3vw, 46px);
+      line-height: 1.15;
+    }
+
+    .identity span {
+      font-size: .8rem;
+      letter-spacing: .06em;
+    }
+
+    main {
+      width: min(1050px, 92%);
+      margin: auto;
+      padding-bottom: 64px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 46px 0 18px;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.15;
+    }
+
+    .lead {
+      max-width: 66ch;
+      margin: 0 auto 32px;
+      font-size: 1.2rem;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 6px;
+    }
+
+    .repo {
+      display: inline-block;
+      margin-top: 20px;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <details id="portfolio-menu">
+        <summary>Portfolio</summary>
+        <div class="submenu">
+          <a href="index.html#projects">Project Breakdowns</a>
+        </div>
+      </details>
+
+      <a href="about-contact.html">About/Contact</a>
+    </nav>
+
+    <a class="identity" href="index.html">
+      <strong class="name">Ricky DePolo</strong>
+      <span>Game Design Portfolio</span>
+    </a>
+  </header>
+
+  <main>
+    <h1>Fishsmack</h1>
+
+    <p class="lead">A 2D beat 'em up game set in the Arctic, built with Pygame and Aseprite. Play as a penguin wielding a fish and fight your way through waves of enemies to defeat the final boss.</p>
+
+    <iframe
+      src="https://www.youtube.com/embed/wtl3n3csMGM"
+      title="Fishsmack gameplay showcase"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen>
+    </iframe>
+
+    <a class="repo" href="https://github.com/ryckylol/Fishsmack">
+      View Fishsmack on GitHub
+    </a>
+  </main>
+
+  <script>
+    const menu = document.querySelector("#portfolio-menu");
+
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) || event.target.closest("a")) {
+        menu.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>
