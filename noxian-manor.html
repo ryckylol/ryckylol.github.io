@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noxian Manor | Ricky DePolo</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101010;
+      --text: #f7f7f5;
+      --muted: #cfccd1;
+      --accent: #f2a9d0;
+      --content-width: 1050px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figure { margin: 0; }
+
+    figcaption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 16px 3%;
+      background: var(--background);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    nav a, .identity { text-decoration: none; }
+    nav a:hover, summary:hover { text-decoration: underline; }
+
+    details { position: relative; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: max-content;
+      padding: 12px 14px;
+      border: 1px solid #454545;
+      background: #191919;
+    }
+
+    .identity {
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .identity strong {
+      display: block;
+      border-bottom: 2px solid;
+      font-size: clamp(28px, 3vw, 46px);
+      line-height: 1.15;
+    }
+
+    .identity span {
+      font-size: .8rem;
+      letter-spacing: .06em;
+    }
+
+    main { padding-bottom: 48px; }
+
+    .panorama {
+      height: clamp(160px, 26vw, 490px);
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(1.35);
+    }
+
+    .project-overview,
+    .content,
+    .gallery,
+    footer {
+      width: min(var(--content-width), 92%);
+      margin-inline: auto;
+    }
+
+    .project-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-block: clamp(28px, 4vw, 72px);
+      background: #f4f2ee;
+      color: #171619;
+    }
+
+    .project-overview > img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-description { padding: clamp(22px, 3vw, 52px); }
+
+    h1, h2, h3 { line-height: 1.15; }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(30px, 3.3vw, 48px);
+    }
+
+    dl { margin: 0; }
+    dt { font-weight: 650; }
+
+    dd {
+      margin: 0 0 10px;
+      color: #3e3b41;
+    }
+
+    dd:last-child { margin-bottom: 0; }
+
+    /* Breakdown sections */
+    section { padding-bottom: 40px; }
+
+    h2 {
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+      font-size: clamp(26px, 3vw, 42px);
+    }
+
+    .banner-heading {
+      display: grid;
+      min-height: clamp(96px, 11vw, 185px);
+      place-items: center;
+      background:
+        linear-gradient(#15121866, #15121888),
+        url("images/noxianManor/gardenArena.png") center 42% / cover;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .stage { padding: 24px 0; }
+    h3 { margin: 0 0 8px; }
+
+    .stage p, .technical p, .reflection p {
+      max-width: 69ch;
+      margin: 6px 0 18px;
+      color: var(--muted);
+    }
+
+    .watch {
+      width: min(820px, 92%);
+      margin: 36px auto 0;
+    }
+
+    .poster {
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: white;
+    }
+
+    .poster span {
+      position: absolute;
+      display: grid;
+      width: 56px;
+      height: 56px;
+      padding-left: 3px;
+      place-items: center;
+      border: 1px solid #ffffff99;
+      border-radius: 50%;
+      background: #151219cb;
+    }
+
+    .poster:hover span { background: #593068; }
+
+    .player {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #080808;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-block: 24px;
+    }
+
+    .sequence {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+    }
+
+    .sequence img, .gallery img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .plans img, .references img {
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .sequence > figure:only-child {
+      width: min(100%, 780px);
+      margin-inline: auto;
+    }
+
+    .zoom {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .zoom:hover { outline: 2px solid var(--accent); }
+
+    .routes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      border-block: 1px solid #444;
+    }
+
+    .routes .sequence {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .technical {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 2.8fr);
+      align-items: start;
+      gap: clamp(24px, 3vw, 64px);
+      padding-block: 24px;
+    }
+
+    .reflection {
+      width: min(68ch, 92%);
+      margin-inline: auto;
+    }
+
+    .reflection h3 { margin-top: 20px; }
+
+    /* Page links */
+    footer { margin-top: 36px; }
+
+    .to-top {
+      display: table;
+      margin: 0 auto 36px;
+      padding: 8px 18px;
+      border: 1px solid #777;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .project-link { text-underline-offset: 4px; }
+
+    dialog {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 48px;
+      border: 0;
+      background: transparent;
+      color: white;
+    }
+
+    dialog::backdrop { background: rgb(0 0 0 / 94%); }
+
+    dialog[open] {
+      display: grid;
+      place-items: center;
+    }
+
+    dialog img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    dialog button {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: white;
+      font: 32px/1 Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .previous, .next {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .previous { left: 0; }
+    .next, .close { right: 0; }
+    .close { top: 0; }
+
+    body:has(dialog[open]) { overflow: hidden; }
+
+    @media (max-width: 850px) {
+      header {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .routes { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    @media (max-width: 650px) {
+      .project-overview, .technical { grid-template-columns: 1fr; }
+      .project-overview > img { height: auto; aspect-ratio: 16 / 9; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery, .routes .sequence { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <details id="portfolio-menu">
+        <summary>Portfolio</summary>
+        <div class="submenu">
+          <a href="index.html#projects">Project Breakdowns</a>
+        </div>
+      </details>
+      <a href="about-contact.html">About/Contact</a>
+    </nav>
+
+    <a class="identity" href="index.html">
+      <strong>Ricky DePolo</strong>
+      <span>Game Design Portfolio</span>
+    </a>
+  </header>
+
+  <main>
+    <img class="panorama"
+         src="images/noxianManor/ballroom.png"
+         alt="The ballroom and upper balcony of Noxian Manor">
+
+    <div class="project-overview">
+      <img src="images/noxianManor/introFirstPuzzle.png"
+           alt="Colored panels beside an arched doorway">
+
+      <div class="project-description">
+        <h1>Noxian Manor</h1>
+        <dl>
+          <dt>Development team</dt>
+          <dd>I designed and built Noxian Manor as a solo project. Throughout the week, I posted my progress on our shared Trello board and received feedback from classmates. Class pinups and group playtests gave me a second round of feedback before I decided what to revise and moved on to the next stage.</dd>
+
+          <dt>Description</dt>
+          <dd>Noxian Manor is a first-person shooter level set in a two-story manor. Players can take a close-quarters shotgun route or a rifle route through the ballroom before entering the garden arena for a small boss fight.</dd>
+
+          <dt>Design goals</dt>
+          <dd>I designed each route around how its weapon feels to use. I kept the shotgun encounters close, while the ballroom gives rifle players longer sightlines. Players can explore both routes and collect both guns. Just before the garden, they can pick up a grenade launcher to deal with larger waves.</dd>
+          <dd>I also wanted to reward players who paid attention during the introduction. Learning to shoot black boxes prepares them for a secret puzzle they can complete on a single route. Combat and puzzle-solving were my main focus, with light narrative guidance along the way.</dd>
+
+          <dt>Tools</dt>
+          <dd>I used Dungeon Scrawl for the first layout, Unreal Engine 5’s modeling tools for the playable level, Blueprints for gameplay logic, and Maya to pose the boss dummy. I used PureRef and Trello to organize ideas and feedback.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="banner-heading">Gameplay Video</h2>
+      <figure class="watch">
+        <a class="poster"
+           href="https://www.youtube.com/watch?v=TLhu_pQWTVg"
+           aria-label="Play Noxian Manor gameplay">
+          <img src="images/noxianManor/ballroomPuzzleExample.png"
+               alt="First-person view of the ballroom puzzle">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <figcaption>Gameplay walkthrough</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 class="banner-heading">Blockout</h2>
+
+      <div class="gallery" data-gallery>
+        <figure>
+          <a class="zoom" href="images/noxianManor/playerStart.png">
+            <img src="images/noxianManor/playerStart.png" alt="Starting room" loading="lazy">
+          </a>
+          <figcaption>Starting room</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/mainHallway.png">
+            <img src="images/noxianManor/mainHallway.png" alt="Main hallway" loading="lazy">
+          </a>
+          <figcaption>Main hallway</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/ballroom.png">
+            <img src="images/noxianManor/ballroom.png" alt="Ballroom" loading="lazy">
+          </a>
+          <figcaption>Ballroom</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/shotgun.png">
+            <img src="images/noxianManor/shotgun.png" alt="Workshop" loading="lazy">
+          </a>
+          <figcaption>Workshop</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/optionalRoom.png">
+            <img src="images/noxianManor/optionalRoom.png"
+                 alt="An orange box beside a boarded arch in the optional room"
+                 loading="lazy">
+          </a>
+          <figcaption>Optional room used in the secret puzzle</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/balcony.png">
+            <img src="images/noxianManor/balcony.png" alt="Balcony" loading="lazy">
+          </a>
+          <figcaption>Balcony</figcaption>
+        </figure>
+
+        <figure>
+          <a class="zoom" href="images/noxianManor/gardenArena.png">
+            <img src="images/noxianManor/gardenArena.png" alt="Garden arena" loading="lazy">
+          </a>
+          <figcaption>Garden arena</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Layout &amp; Concept</h2>
+      <div class="content">
+        <div class="stage" data-gallery>
+          <h3>First floor and second floor</h3>
+          <p>I went into the first layout knowing how I wanted each weapon to feel. The pistol was the starter weapon, the shotgun was for short-range encounters, the rifle was for long sightlines, and the grenade launcher was for clearing waves.</p>
+
+          <div class="sequence plans">
+            <figure>
+              <a class="zoom" href="images/noxianManor/initialLayout1f.png">
+                <img src="images/noxianManor/initialLayout1f.png" alt="Initial first-floor plan" loading="lazy">
+              </a>
+              <figcaption>First-floor plan</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/initialLayout2F.png">
+                <img src="images/noxianManor/initialLayout2F.png" alt="Initial second-floor plan" loading="lazy">
+              </a>
+              <figcaption>Second-floor plan</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage" data-gallery>
+          <h3>From layout to blockout</h3>
+          <p>I originally planned more rooms upstairs, but I couldn’t justify extending the level without a puzzle or encounter worth playing. I considered placing enemies above the ballroom to make use of the rifle. With the way the AI behaved and the restriction on jumping over the railings, the encounter didn’t feel right. I scaled back the upstairs section to give players room to breathe before the boss fight.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/overheadShotLit.png">
+                <img src="images/noxianManor/overheadShotLit.png" alt="Overhead view of the manor blockout" loading="lazy">
+              </a>
+              <figcaption>Manor layout in the blockout</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage" data-gallery>
+          <h3>Research and references</h3>
+          <p>The Baker house in Resident Evil 7 inspired the idea of a level centered on a manor. The Castle Dimitrescu courtyard was an early reference for the garden, though I wanted a more open arena. Real architecture had a stronger influence during blockout. Destrehan Plantation informed the view of the manor after the player drops from the second floor into the garden.</p>
+
+          <div class="sequence references">
+            <figure>
+              <a class="zoom" href="images/noxianManor/levelRef.png">
+                <img src="images/noxianManor/levelRef.png" alt="Game references for the manor and garden" loading="lazy">
+              </a>
+              <figcaption>Game references</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/architecturalRef.png">
+                <img src="images/noxianManor/architecturalRef.png" alt="Architectural reference board" loading="lazy">
+              </a>
+              <figcaption>Architectural references</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conveyance">
+      <h2>Conveyance &amp; Flow</h2>
+      <div class="content" data-gallery>
+
+        <div class="stage">
+          <h3>Introduction</h3>
+          <p>The player starts with a pistol. The introduction teaches them to shoot black boxes, an interaction that returns later in the optional puzzle.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/playerStart.png">
+                <img src="images/noxianManor/playerStart.png" alt="Starting room" loading="lazy">
+              </a>
+              <figcaption>Starting room</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/introFirstPuzzle.png">
+                <img src="images/noxianManor/introFirstPuzzle.png" alt="First puzzle" loading="lazy">
+              </a>
+              <figcaption>First puzzle</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/introPuzzleExample.png">
+                <img src="images/noxianManor/introPuzzleExample.png" alt="Intro puzzle in play" loading="lazy">
+              </a>
+              <figcaption>Intro puzzle in play</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage">
+          <h3>Choosing an entrance</h3>
+          <p>On the left, the player sees a door and a hallway that continues around a blind corner. On the right, they can see enemies patrolling the ballroom. They choose which entrance to explore before they know which gun they’ll receive. I used door sizes to distinguish the freely accessible smaller doors from larger doors locked by puzzles.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/mainHallway.png">
+                <img src="images/noxianManor/mainHallway.png" alt="View down the main hallway" loading="lazy">
+              </a>
+              <figcaption>View down the main hallway</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/mainHallwayBallroom.png">
+                <img src="images/noxianManor/mainHallwayBallroom.png" alt="View toward the ballroom" loading="lazy">
+              </a>
+              <figcaption>View toward the ballroom</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="routes">
+          <div class="stage">
+            <h3>Shotgun route</h3>
+            <p>I originally wanted this route to feel cramped and almost maze-like, then scaled it back to a small workshop. The main enemy is behind the door. Players can sneak up on them or use brute force. A separate enemy in the hallway shoots when the player passes the blind corner.</p>
+            <p>To reach the vent, the player shoots the yellow box that matches the one above the jump pad. The shelf tilts and drops the pad to the floor, allowing the player to jump into the vent.</p>
+
+            <div class="sequence">
+              <figure>
+                <a class="zoom" href="images/noxianManor/shotgun.png">
+                  <img src="images/noxianManor/shotgun.png" alt="Workshop and shelf puzzle" loading="lazy">
+                </a>
+                <figcaption>Workshop and shelf puzzle</figcaption>
+              </figure>
+              <figure>
+                <a class="zoom" href="images/noxianManor/shotgun2.png">
+                  <img src="images/noxianManor/shotgun2.png" alt="Workshop passage" loading="lazy">
+                </a>
+                <figcaption>Workshop passage</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="stage">
+            <h3>Rifle route</h3>
+            <p>The player can sneak into the storage room to collect the rifle or take out the enemies patrolling the ballroom first. Tables and chairs provide cover across the open floor.</p>
+            <p>Picking up the rifle lights up the boxes on the walls. The symbol above the large door on the left shows which box to shoot. Shooting the wrong symbol spawns more enemies.</p>
+
+            <div class="sequence">
+              <figure>
+                <a class="zoom" href="images/noxianManor/ballroom.png">
+                  <img src="images/noxianManor/ballroom.png" alt="Ballroom floor" loading="lazy">
+                </a>
+                <figcaption>Ballroom floor</figcaption>
+              </figure>
+              <figure>
+                <a class="zoom" href="images/noxianManor/ballroomStorage.png">
+                  <img src="images/noxianManor/ballroomStorage.png" alt="Rifle storage room" loading="lazy">
+                </a>
+                <figcaption>Rifle storage room</figcaption>
+              </figure>
+              <figure>
+                <a class="zoom" href="images/noxianManor/ballroomPuzzleExample.png">
+                  <img src="images/noxianManor/ballroomPuzzleExample.png" alt="Ballroom puzzle after collecting the rifle" loading="lazy">
+                </a>
+                <figcaption>Ballroom puzzle after collecting the rifle</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <h3>Exploring the other route</h3>
+          <p>Shooting the green button above the back of a doorway opens a shortcut to the other route. Players can collect both guns without backtracking to the start.</p>
+          <p>Trigger volumes on the shotgun route spawn additional enemies in the hallway and beyond the door at the end. Players who enter the maintenance room through the crouch hole after completing the ballroom avoid those triggers, so those enemies won’t be waiting for them.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/connectingRoomMaintenance.png">
+                <img src="images/noxianManor/connectingRoomMaintenance.png" alt="Maintenance connection" loading="lazy">
+              </a>
+              <figcaption>Maintenance connection</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/afterMainSections.png">
+                <img src="images/noxianManor/afterMainSections.png" alt="Passage beyond the main sections" loading="lazy">
+              </a>
+              <figcaption>Passage beyond the main sections</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage">
+          <h3>The optional puzzle</h3>
+          <p>Three hidden black boxes turn orange when shot. Shooting all three opens a secret door. I placed them so players could find all three on a single route. The solution is written beside the door, so someone who has already shot two boxes can realize there’s a third and go back for it.</p>
+          <p>I kept the puzzle easy to solve. If I developed the level further, I’d use the space beyond the door to reveal more about why the player is at the manor.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/secret.png">
+                <img src="images/noxianManor/secret.png" alt="Secret door and written solution" loading="lazy">
+              </a>
+              <figcaption>Secret door and written solution</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/secretInside.png">
+                <img src="images/noxianManor/secretInside.png" alt="Inside the secret room" loading="lazy">
+              </a>
+              <figcaption>Inside the secret room</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage">
+          <h3>Approaching the garden</h3>
+          <p>The second floor gives the player room to breathe before the boss fight. From above, they briefly see the chained boss before dropping into the garden. The shield drops and the boss health bar appears when the encounter begins.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/before2ndFloor.png">
+                <img src="images/noxianManor/before2ndFloor.png" alt="Approach to the second floor" loading="lazy">
+              </a>
+              <figcaption>Approach to the second floor</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/before2ndFloor2.png">
+                <img src="images/noxianManor/before2ndFloor2.png" alt="Second view of the approach" loading="lazy">
+              </a>
+              <figcaption>Second view of the approach</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/noxianManor/balcony.png">
+                <img src="images/noxianManor/balcony.png" alt="Balcony before the garden" loading="lazy">
+              </a>
+              <figcaption>Balcony before the garden</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stage">
+          <h3>Garden arena</h3>
+          <p>I wanted the garden to fit the manor and give players different ways to fight. They can use the planters as cover or reach the tops using jump pads to collect items and attack from a different angle.</p>
+          <p>At two health thresholds, the boss shields itself and enemies spawn. Clearing each wave exposes the boss again. The fight ends after the third damage phase.</p>
+
+          <div class="sequence">
+            <figure>
+              <a class="zoom" href="images/noxianManor/gardenArena.png">
+                <img src="images/noxianManor/gardenArena.png" alt="Garden arena from above" loading="lazy">
+              </a>
+              <figcaption>Garden arena from above</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Process</h2>
+
+      <div class="content technical" data-gallery>
+        <figure>
+          <a class="zoom" href="images/noxianManor/bossBlueprint.png">
+            <img src="images/noxianManor/bossBlueprint.png"
+                 alt="Level Blueprint for the garden boss encounter"
+                 loading="lazy">
+          </a>
+        </figure>
+
+        <div>
+          <h3>Tracking the garden waves</h3>
+          <p>Before spawning each wave, I used the Level Blueprint to record which enemies were already in the level. After the wave spawned, I compared the enemies against that list and registered each new enemy’s death event.</p>
+          <p>Each death reduced the remaining enemy count by one. When the count reached zero, the shield dropped and the boss could take damage again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Struggles / Learning Experiences</h2>
+
+      <div class="reflection">
+        <h3>Lighting</h3>
+        <p>Lighting the manor was a challenge. I wanted to keep it dim enough to support the level’s mood and narrative while still giving players enough light to see what they needed to. That balance was difficult to get right, and I’d continue refining it if I developed the blockout further.</p>
+
+        <h3>Enemy density and cover</h3>
+        <p>I’d like to add more enemies, especially in the garden arena. In larger numbers they could feel overwhelming. I’d try adding more cover to see whether the arena could support larger waves without becoming frustrating.</p>
+
+        <h3>The shortcut button</h3>
+        <p>The introduction trains the player to shoot black boxes. The shortcut button is round and green, so players might see it without realizing they can shoot it.</p>
+      </div>
+    </section>
+
+    <footer>
+      <a class="to-top" href="#top">Back to top</a>
+      <a class="project-link" href="fishsmack.html">← Fishsmack</a>
+    </footer>
+  </main>
+
+  <dialog id="viewer" aria-label="Image viewer">
+    <img id="large-image" alt="">
+    <button class="previous" type="button" aria-label="Previous image">‹</button>
+    <button class="next" type="button" aria-label="Next image">›</button>
+    <button class="close" type="button" aria-label="Close viewer" autofocus>×</button>
+  </dialog>
+
+  <script>
+    const poster = document.querySelector(".poster");
+
+    poster.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const player = document.createElement("iframe");
+      player.className = "player";
+      player.title = "Noxian Manor gameplay walkthrough";
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.src = "https://www.youtube.com/embed/TLhu_pQWTVg?autoplay=1";
+
+      poster.replaceWith(player);
+      player.focus();
+    });
+
+    const viewer = document.querySelector("#viewer");
+    const largeImage = document.querySelector("#large-image");
+    const previous = viewer.querySelector(".previous");
+    const next = viewer.querySelector(".next");
+
+    let activeGallery = [];
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + activeGallery.length) % activeGallery.length;
+      const link = activeGallery[currentIndex];
+      largeImage.src = link.href;
+      largeImage.alt = link.querySelector("img").alt;
+    }
+
+    document.querySelectorAll("[data-gallery]").forEach(gallery => {
+      const links = Array.from(gallery.querySelectorAll(".zoom"));
+
+      links.forEach((link, index) => {
+        link.addEventListener("click", event => {
+          if (!viewer.showModal || event.ctrlKey || event.metaKey ||
+              event.shiftKey || event.altKey) return;
+
+          event.preventDefault();
+          activeGallery = links;
+          previous.hidden = links.length === 1;
+          next.hidden = links.length === 1;
+          showImage(index);
+          viewer.showModal();
+        });
+      });
+    });
+
+    previous.addEventListener("click", () => showImage(currentIndex - 1));
+    next.addEventListener("click", () => showImage(currentIndex + 1));
+    viewer.querySelector(".close").addEventListener("click", () => viewer.close());
+
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showImage(currentIndex + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+
+    const menu = document.querySelector("#portfolio-menu");
+
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target) || event.target.closest("a")) {
+        menu.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>
