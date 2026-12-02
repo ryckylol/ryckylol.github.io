@@ -25,7 +25,7 @@
       outline: 2px solid #f2a9d0;
       outline-offset: 4px;
     }
-    
+
     header {
       position: sticky;
       top: 0;
@@ -181,6 +181,15 @@
       text-decoration: none;
     }
 
+    .project-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .project-links a:last-child { margin-left: auto; }
+
     .next {
       display: inline-block;
       text-underline-offset: 4px;
@@ -310,7 +319,7 @@
       <h2>Software Used</h2>
       <p class="lead">Unreal Engine 5</p>
     </section>
-    
+
     <section id="gameplay">
       <h2>Gameplay Video</h2>
 
@@ -453,7 +462,11 @@
 
     <footer class="page-end">
       <a class="to-top" href="#top">Back to top</a>
-      <a class="next" href="climbing-game-with-claws.html">← Climbing Game with Claws</a>
+
+      <div class="project-links">
+        <a class="next" href="climbing-game-with-claws.html">← Climbing Game with Claws</a>
+        <a class="next" href="fishsmack.html">Fishsmack →</a>
+      </div>
     </footer>
   </main>
 
