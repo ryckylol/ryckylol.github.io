@@ -289,7 +289,19 @@
       text-decoration: none;
     }
 
+    .project-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .project-links > :last-child { margin-left: auto; }
+
     .project-link { text-underline-offset: 4px; }
+
+    .project-link:not([href]) { color: var(--muted); }
 
     dialog {
       position: fixed;
@@ -764,7 +776,12 @@
 
     <footer>
       <a class="to-top" href="#top">Back to top</a>
-      <a class="project-link" href="fishsmack.html">← Fishsmack</a>
+
+      <div class="project-links">
+        <!-- replace future project + add href -->
+        <a class="project-link">← Future Project</a>
+        <a class="project-link" href="climbing-game-with-claws.html">Climbing Game with Claws →</a>
+      </div>
     </footer>
   </main>
 
